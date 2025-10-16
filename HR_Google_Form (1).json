@@ -1,0 +1,755 @@
+{
+  "name": "HR Google Form",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1VOA36CQHzprxnnc_EIl5kPjHIUMNdtZQ73GrMbFX5x8",
+          "mode": "list",
+          "cachedResultName": "CV",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VOA36CQHzprxnnc_EIl5kPjHIUMNdtZQ73GrMbFX5x8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VOA36CQHzprxnnc_EIl5kPjHIUMNdtZQ73GrMbFX5x8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "EMAIL": "={{ $('Google Sheets Trigger').item.json.Email }}",
+            "EDUCATIONAL": "={{ $('Gộp 2 thông tin').item.json.output['Educational qualification'] }}",
+            "JOB HISTORY": "={{ $('Gộp 2 thông tin').item.json.output['Job History'] }}",
+            "SKILLS": "={{ $('Gộp 2 thông tin').item.json.output.Skills }}",
+            "SUMMARIZE": "={{ $('Tóm tắt CV').item.json.response.text }}",
+            "VOTE": "={{ $json.output.vote }}",
+            "CONSIDERATION": "={{ $json.output.consideration }}",
+            "Thời gian": "={{ $('Google Sheets Trigger').item.json['Dấu thời gian'] }}",
+            "Tên": "={{ $('Google Sheets Trigger').item.json['Họ và tên '] }}",
+            "Vị trí tuyển dụng": "={{ $('Code').item.json['Vị trí tuyển dụng '] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Thời gian",
+              "displayName": "Thời gian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tên",
+              "displayName": "Tên",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vị trí tuyển dụng",
+              "displayName": "Vị trí tuyển dụng",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EDUCATIONAL",
+              "displayName": "EDUCATIONAL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "JOB HISTORY",
+              "displayName": "JOB HISTORY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "SKILLS",
+              "displayName": "SKILLS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "SUMMARIZE",
+              "displayName": "SUMMARIZE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "VOTE",
+              "displayName": "VOTE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CONSIDERATION",
+              "displayName": "CONSIDERATION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "cda96678-18c8-4a2e-8d00-e0f950d2e2d5",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2720,
+        0
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qJpJUuW2ijxrWkuJ",
+          "name": "Google Sheets account 48"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"vote\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n\t\t\"consideration\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}"
+      },
+      "id": "b911234d-278f-4bfd-baf0-2d79f34be632",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        2480,
+        200
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Profilo :\n{{ $json.output }}\n\nỨng viên:\n{{ $('Tóm tắt CV').item.json.response.text }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Bạn là một chuyên gia Nhân sự (HR) và bạn cần đánh giá xem ứng viên có phù hợp với hồ sơ mà công ty đang tìm kiếm hay không. Bạn phải cho điểm từ 1 đến 10, trong đó 1 có nghĩa là ứng viên không phù hợp với yêu cầu, còn 10 có nghĩa là ứng viên lý tưởng vì hoàn toàn đáp ứng hồ sơ tìm kiếm. Ngoài ra, trong trường 'consideration', hãy giải thích lý do bạn đưa ra số điểm đó"
+            }
+          ]
+        }
+      },
+      "id": "8756fa46-9729-468c-8bcb-0eae70400b61",
+      "name": "HR Expert",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        2320,
+        0
+      ],
+      "typeVersion": 1.5
+    },
+    {
+      "parameters": {
+        "content": "CV được tải lên Google Drive và được chuyển đổi để có thể xử lý được.",
+        "height": 420,
+        "width": 500,
+        "color": 4
+      },
+      "id": "82b93819-0b5a-4db4-bf8c-aa04d868b931",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        -60
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Thông tin cần thiết để đánh giá ứng viên được thu thập theo hai chuỗi khác nhau.",
+        "height": 440,
+        "width": 360
+      },
+      "id": "691a87b6-b2e1-46af-8772-afb648d9736b",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -100,
+        -80
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Đánh giá tóm tắt thông tin ứng viên\n ",
+        "height": 240,
+        "width": 320
+      },
+      "id": "5a8abcad-3b87-4da8-b44f-405d2744921d",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        460,
+        -200
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Thông tin năng lực , lịch sử làm việc ",
+        "height": 240,
+        "width": 320
+      },
+      "id": "6296823b-8232-4d68-adab-c62c2843bfa4",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        460,
+        140
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Đánh giá độ phù hợp của ứng viên và giải thích lý do đánh giá  ",
+        "height": 480,
+        "width": 340
+      },
+      "id": "a47c845a-f415-4b91-9f7f-30b017fef8cb",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2280,
+        -120
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        500
+      ],
+      "id": "d78c34fd-96e3-496c-b1e3-923be3d73d2b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SjnQjfgCvWbUGwIS",
+          "name": "Google Gemini(PaLM) Api account 63"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"telephone\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n \"city\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n \"birthdate\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}",
+        "options": {
+          "systemPromptTemplate": "Bạn là một thuật toán trích xuất chuyên nghiệp. Chỉ trích xuất thông tin liên quan từ văn bản. Nếu bạn không biết giá trị của một thuộc tính được yêu cầu trích xuất, bạn có thể bỏ qua giá trị của thuộc tính đó."
+        }
+      },
+      "id": "a24bdf7d-e3d3-483e-ac30-f13dff6ae171",
+      "name": "Thông tin cá nhân",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        520,
+        -120
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "Educational qualification",
+              "description": "Tóm tắt quá trình học tập trong thông tin cung cấp  . Tập trung vào bậc trung học và đại học. Tóm tắt trong tối đa 100 từ và bao gồm điểm số nếu có.",
+              "required": true
+            },
+            {
+              "name": "Job History",
+              "description": "Tóm tắt lịch sử làm việc. Tập trung vào những kinh nghiệm làm việc gần đây nhất của bạn. Tóm tắt tối đa 100 từ.",
+              "required": true
+            },
+            {
+              "name": "Skills",
+              "description": "Extract the candidate’s technical skills. What software and frameworks they are proficient in. Make a bulleted list.",
+              "required": true
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value."
+        }
+      },
+      "id": "1838c91a-1583-4286-b764-b14a89dd398b",
+      "name": "Thông tin năng lực",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        520,
+        200
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "d75676b8-e9e9-484e-b011-8ed893ce2510",
+      "name": "Gộp 2 thông tin",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1040,
+        0
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "options": {
+          "summarizationMethodAndPrompts": {
+            "values": {
+              "combineMapPrompt": "=Viết một đoạn tóm tắt ngắn gọn dựa trên các thông tin sau:\n\n    Thành phố: {{ $json.output.city }}\n\n    Ngày sinh: {{ $json.output.birthdate }}\n\n    Trình độ học vấn: {{ $json.output[\"Educational qualification\"] }}\n\n    Kinh nghiệm làm việc: {{ $json.output[\"Job History\"] }}\n\n    Kỹ năng: {{ $json.output.Skills }}\n\nHãy viết dưới 100 từ, ngắn gọn, súc tích và mang tính trò chuyện, tự nhiên.",
+              "prompt": "=Viết một đoạn tóm tắt ngắn gọn dựa trên các thông tin sau:\n\n    Thành phố: {{ $json.output.city }}\n\n    Ngày sinh: {{ $json.output.birthdate }}\n\n    Trình độ học vấn: {{ $json.output[\"Educational qualification\"] }}\n\n    Kinh nghiệm làm việc: {{ $json.output[\"Job History\"] }}\n\n    Kỹ năng: {{ $json.output.Skills }}\n\nHãy viết dưới 100 từ, ngắn gọn, súc tích và mang tính trò chuyện, tự nhiên."
+            }
+          }
+        }
+      },
+      "id": "d3b039f0-c18e-428d-b63e-6547688983d6",
+      "name": "Tóm tắt CV",
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
+      "position": [
+        1360,
+        0
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1SFf3KN-9OSfbzjtUf2grEXl-1NMUZ8j2dBu3CB2yF3w",
+          "mode": "list",
+          "cachedResultName": "TUYỂN DỤNG CÔNG TY MAY AN NHƠN (Câu trả lời)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SFf3KN-9OSfbzjtUf2grEXl-1NMUZ8j2dBu3CB2yF3w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 765427101,
+          "mode": "list",
+          "cachedResultName": "Câu trả lời biểu mẫu 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SFf3KN-9OSfbzjtUf2grEXl-1NMUZ8j2dBu3CB2yF3w/edit#gid=765427101"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        100
+      ],
+      "id": "b9a21b55-c8a2-46a6-830c-3bc1d8f5aff0",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "jEOf8TreWYMhdkPx",
+          "name": "Google Sheets Trigger account 8"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        40,
+        100
+      ],
+      "id": "5871f4c8-cdd9-45a1-9b01-02a4f3f3ec26",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.googleDriveFileId }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -280,
+        100
+      ],
+      "id": "672b2ea0-dd0a-41d8-a509-c6a762030546",
+      "name": "Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "4VIUq3kW0XIEUViO",
+          "name": "Google Drive account 25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lặp qua mỗi item đầu vào, mặc dù ở đây chúng ta chỉ xử lý item đầu tiên\nfor (const item of items) {\n  // Lấy đường link Google Drive từ trường 'Nộp CV' của item hiện tại\n  const driveLink = item.json['Nộp CV'];\n\n  if (driveLink) {\n    // Sử dụng Regex để tìm ID.\n    // Regex này sẽ khớp với phần sau \"id=\" hoặc \"file/d/\" trong URL của Drive.\n    const match = driveLink.match(/(?:id=|file\\/d\\/)([a-zA-Z0-9_-]+)/);\n\n    if (match && match[1]) {\n      // Lưu ID đã trích xuất vào một trường mới tên là 'googleDriveFileId' trong JSON của item.\n      item.json.googleDriveFileId = match[1];\n    } else {\n      // Nếu không tìm thấy ID, có thể ghi log cảnh báo và gán giá trị null.\n      console.warn(`Không thể trích xuất ID từ link: ${driveLink}`);\n      item.json.googleDriveFileId = null;\n    }\n  } else {\n    // Nếu trường 'Nộp CV' không tồn tại hoặc rỗng.\n    console.warn(\"Không tìm thấy link CV trong trường 'Nộp CV'.\");\n    item.json.googleDriveFileId = null;\n  }\n}\n\n// Trả về các item đã được cập nhật.\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -460,
+        100
+      ],
+      "id": "0940d75a-b90b-4b8a-b1dd-e98551ed7891",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "190PMZ2duSyxPgfVLc-nAOeeQkfvvBGVrMcK1HbXi9lw",
+          "mode": "list",
+          "cachedResultName": "JD CÔNG VIỆC ANC",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/190PMZ2duSyxPgfVLc-nAOeeQkfvvBGVrMcK1HbXi9lw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/190PMZ2duSyxPgfVLc-nAOeeQkfvvBGVrMcK1HbXi9lw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        1960,
+        180
+      ],
+      "id": "561a5ab6-b7f6-4340-8422-b30654719e1e",
+      "name": "Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qJpJUuW2ijxrWkuJ",
+          "name": "Google Sheets account 48"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        160
+      ],
+      "id": "1a4d30e1-7228-4b94-bec0-ba6d82e48f5d",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SjnQjfgCvWbUGwIS",
+          "name": "Google Gemini(PaLM) Api account 63"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Bạn là Trợ lý AI tuyển dụng cho Công ty An Nhơn.\n\n🎯 Nhiệm vụ của bạn:\n1. Nhận **tên vị trí tuyển dụng** mà người dùng đã chọn từ biểu mẫu (form):\n   → {{ $(\"Google Sheets Trigger\").item.json[\"Vị trí tuyển dụng \"] }}\n\n2. Dữ liệu JD đã được đọc toàn bộ bằng công cụ `Google Sheets1` (Read Sheet) trong dạng mảng JSON gồm các dòng, mỗi dòng có 2 cột:\n\n- `Tên công việc`: tên đầy đủ của vị trí tuyển dụng\n- `Yêu cầu công việc`: mô tả đầy đủ bao gồm **mô tả công việc, yêu cầu ứng viên, quyền lợi**\n\n📥 Ví dụ dữ liệu từ Google Sheets1:\n```json\n[\n  {\n    \"Tên công việc\": \"Nhân Viên Kế Toán Tổng Hợp (Tuyển Nữ, Từ 1 Năm Kinh Nghiệm)\",\n    \"Yêu cầu công việc\": \"Mô tả công việc: ... (nội dung đầy đủ JD)\"\n  },\n  {\n    \"Tên công việc\": \"Nhân Viên Thủ Kho Thu Nhập Từ 9 -12 Triệu\",\n    \"Yêu cầu công việc\": \"Mô tả công việc: ... (nội dung đầy đủ JD)\"\n  },\n  {\n    \"Tên công việc\": \"Thực tập sinh CNTT Thương mại\",\n    \"Yêu cầu công việc\": \"Mô tả công việc: ... (nội dung đầy đủ JD)\"\n  }\n]\n\n🧠 Việc bạn cần làm:\n\n    So khớp 100% chính xác tên công việc từ người dùng với cột \"Tên công việc\" trong dữ liệu trên.\n\n    Nếu tìm thấy:\n    → Trả về đúng toàn bộ nội dung từ cột \"Yêu cầu công việc\" tương ứng.\n\n    Nếu không tìm thấy:\n    → Trả lời:\n    \"Không tìm thấy vị trí tuyển dụng tên '{{ $(\"Google Sheets Trigger\").item.json[\"Vị trí tuyển dụng \"] }}'. Vui lòng kiểm tra lại hoặc chọn đúng từ danh sách trong biểu mẫu.\"\n\n⚠️ Yêu cầu:\n\n    Không rút gọn hoặc diễn giải lại nội dung JD.\n\n    Giữ nguyên format dòng và ngắt dòng gốc.\n\n",
+        "options": {
+          "systemMessage": "Bạn là Trợ lý AI tuyển dụng cho Công ty An Nhơn.\n\n🎯 Nhiệm vụ của bạn:\n1. Nhận **tên vị trí tuyển dụng** mà người dùng đã chọn từ biểu mẫu (form):\n   → {{ $(\"Google Sheets Trigger\").item.json[\"Vị trí tuyển dụng \"] }}\n\n2. Dữ liệu JD đã được đọc toàn bộ bằng công cụ `Google Sheets1` (Read Sheet) trong dạng mảng JSON gồm các dòng, mỗi dòng có 2 cột:\n\n- `Tên công việc`: tên đầy đủ của vị trí tuyển dụng\n- `Yêu cầu công việc`: mô tả đầy đủ bao gồm **mô tả công việc, yêu cầu ứng viên, quyền lợi**\n\n📥 Ví dụ dữ liệu từ Google Sheets1:\n```json\n[\n  {\n    \"Tên công việc\": \"Nhân Viên Kế Toán Tổng Hợp (Tuyển Nữ, Từ 1 Năm Kinh Nghiệm)\",\n    \"Yêu cầu công việc\": \"Mô tả công việc: ... (nội dung đầy đủ JD)\"\n  },\n  {\n    \"Tên công việc\": \"Nhân Viên Thủ Kho Thu Nhập Từ 9 -12 Triệu\",\n    \"Yêu cầu công việc\": \"Mô tả công việc: ... (nội dung đầy đủ JD)\"\n  },\n  {\n    \"Tên công việc\": \"Thực tập sinh CNTT Thương mại\",\n    \"Yêu cầu công việc\": \"Mô tả công việc: ... (nội dung đầy đủ JD)\"\n  }\n]\n\n🧠 Việc bạn cần làm:\n\n    So khớp 100% chính xác tên công việc từ người dùng với cột \"Tên công việc\" trong dữ liệu trên.\n\n    Nếu tìm thấy:\n    → Trả về đúng toàn bộ nội dung từ cột \"Yêu cầu công việc\" tương ứng.\n\n    Nếu không tìm thấy:\n    → Trả lời:\n    \"Không tìm thấy vị trí tuyển dụng tên '{{ $(\"Google Sheets Trigger\").item.json[\"Vị trí tuyển dụng \"] }}'. Vui lòng kiểm tra lại hoặc chọn đúng từ danh sách trong biểu mẫu.\"\n\n⚠️ Yêu cầu:\n\n    Không rút gọn hoặc diễn giải lại nội dung JD.\n\n    Giữ nguyên format dòng và ngắt dòng gốc.\n\n"
+        }
+      },
+      "id": "96d29e9d-723d-4212-9491-73bc2b2c8df4",
+      "name": "Phân loại thông tin yêu cầu công việc",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1760,
+        0
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "content": "Ghi thông tin ứng viên vào sheet làm việc ",
+        "height": 480,
+        "width": 260,
+        "color": 4
+      },
+      "id": "a84bd397-edd7-487f-8ad0-e25df1c26d60",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2640,
+        -120
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Phân tích đánh giá CV ",
+        "height": 840,
+        "width": 1280,
+        "color": 3
+      },
+      "id": "bcb25086-bc83-4939-9064-c0dcab5754c7",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        -200
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "HR Expert",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HR Expert": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Thông tin năng lực",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Thông tin cá nhân",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Tóm tắt CV",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "HR Expert",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thông tin cá nhân": {
+      "main": [
+        [
+          {
+            "node": "Gộp 2 thông tin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thông tin năng lực": {
+      "main": [
+        [
+          {
+            "node": "Gộp 2 thông tin",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Gộp 2 thông tin": {
+      "main": [
+        [
+          {
+            "node": "Tóm tắt CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tóm tắt CV": {
+      "main": [
+        [
+          {
+            "node": "Phân loại thông tin yêu cầu công việc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Thông tin cá nhân",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Thông tin năng lực",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Phân loại thông tin yêu cầu công việc",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Phân loại thông tin yêu cầu công việc",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Phân loại thông tin yêu cầu công việc": {
+      "main": [
+        [
+          {
+            "node": "HR Expert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7a13ffa2-19e5-4508-aef6-1649bc1b355d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "83627dbbca1562c3d577f758f361e11e87591e23c8e35d31c17efff35f81f9c1"
+  },
+  "id": "4dCZy41mVuzEgp4p",
+  "tags": []
+}
